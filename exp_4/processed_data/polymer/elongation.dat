@@ -1,0 +1,40 @@
+# Percent elongation of the polymer tensile specimens, MSE 2010 exp_4 (calc_elongation_polymer.py)
+# Measured: exp_4_Data.xlsx, gauge length before (columns L,M,N) and after fracture (columns P,Q,R), three caliper readings each (mm)
+#   Rows: LDPE-1 = row 16 (LDPE, not quenched); LDPE-2 = row 18 (LDPE, quenched); HDPE-1 = row 20 (HDPE, not quenched); HDPE-2 = row 22 (HDPE, not quenched); HDPE-3 = row 24 (HDPE, not quenched); HDPE-4 = row 26 (HDPE, quenched)
+# Curve: processed_data/polymer/<run>.dat (process_polymer.py), unloaded from the last loaded row,
+#   the row before the load drops at the break (process_polymer.last_loaded_index()).
+#   %EL_curve = e_b - e0 - sigma_b / m: plastic strain at the break from O' after unloading along
+#   the elastic slope m; m and e0 from calc_offset_yield_polymer.elastic_fit() (fit window
+#   LDPE 0.1-0.5, HDPE 0.2-0.8 of the first maximum stress).
+#   The curve strain is crosshead travel / L0. e_b extrapolated at the measured crosshead speed
+#   past a saturated displacement (col 10 as recorded, col 11 used): HDPE-4.
+# L_drawn: the original length that, drawn to the gauge's draw ratio lambda_g, gives dL_curve.
+#
+# col 0: run
+# col 1: L0: gauge length before, mean of three readings (mm)
+# col 2: L_f: gauge length after fracture, mean of three readings (mm)
+# col 3: spread of the three after-fracture readings, max - min (mm)
+# col 4: dL_meas = L_f - L0 (mm)
+# col 5: %EL_meas = dL_meas / L0 * 100 (%)
+# col 6: rows in the elastic fit window
+# col 7: m: elastic slope (MPa per % strain)
+# col 8: R^2 of the elastic fit
+# col 9: e0: O', recorded axis (%)
+# col 10: e_b as recorded: strain at the last loaded row, the row before the load drops at the break (%)
+# col 11: e_b used: as recorded, or extrapolated past a saturated displacement (%)
+# col 12: sigma_b: stress at the last loaded row, the stress at break (MPa)
+# col 13: e_b - e0: elongation at the break from O', elastic + plastic (%)
+# col 14: sigma_b / m: elastic strain recovered at the break (%)
+# col 15: %EL_curve = e_b - e0 - sigma_b / m (%)
+# col 16: dL_curve = %EL_curve / 100 * L0 (mm)
+# col 17: dL_meas - dL_curve (mm)
+# col 18: %EL_meas - %EL_curve (percentage points)
+# col 19: ratio = %EL_meas / %EL_curve
+# col 20: lambda_g = L_f / L0, draw ratio of the gauge section
+# col 21: L_drawn = L0 * %EL_curve / %EL_meas (mm)
+LDPE-1  13.7866667  81.13  4.06  67.3433333  488.467118  5  1.01116647  0.977476774  2.18041687  667.843067  667.843067  9.81949458  665.66265  9.71105637  655.951594  90.4557248  -23.1123914  -167.484476  0.744669458  5.88467118  18.513807
+LDPE-2  17.2166667  93.8366667  7.95  76.62  445.033882  6  0.729880206  0.998233359  0.640329055  852.496597  852.496597  14.3707688  851.856268  19.6892157  832.167052  143.299166  -66.6791664  -387.13317  0.534789116  5.45033882  32.1933752
+HDPE-1  14.22  54.0366667  1.57  39.8166667  280.004688  6  2.83165527  0.944782464  0.840278613  280.486048  280.486048  3.63037719  279.645769  1.28206891  278.3637  39.5833182  0.233348459  1.64098776  1.00589512  3.80004688  14.1366627
+HDPE-2  12.3266667  138.3  1.86  125.973333  1021.95782  63  2.25428377  0.942270513  0.101099646  1090.74268  1090.74268  5.14157403  1090.64158  2.2808016  1088.36078  134.194884  -8.22155069  -66.4029637  0.938988096  11.2195782  13.127607
+HDPE-3  15.12  20.53  0.94  5.41  35.7804233  2  1.67283085  1  3.25751041  63.2421561  63.2421561  15.3083848  59.9846457  9.15118514  50.8334606  7.68601924  -2.27601924  -15.0530373  0.703875418  1.35780423  21.4810741
+HDPE-4  15.06  119.323333  14.95  104.263333  692.31961  7  2.08760511  0.864130492  -0.449913762  1326.60399  1331.47264  22.005108  1331.92256  10.5408384  1321.38172  199.000087  -94.7367537  -629.06211  0.523936119  7.9231961  28.7439622

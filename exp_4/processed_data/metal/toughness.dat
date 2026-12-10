@@ -1,0 +1,19 @@
+# Toughness of the metal tensile specimens, MSE 2010 exp_4 (calc_toughness.py)
+# U_T = integral of sigma de over run <n>-2 from the first row to the fracture point
+#   (process_metal.fracture_index(), ASTM E8/E8M-21 7.11.3.3); sigma in MPa, e as a fraction.
+# Trapezoidal rule over the recorded points; Simpson's rule is the integration check.
+# Strain is crosshead travel / L0, so the area includes the elastic energy stored in the load
+#   train; the estimate uses E_REF = 200 GPa (literature) and the apparent slope m
+#   of calc_offset_yield (FIT_LOW = 0.2, FIT_HIGH = 0.5).
+#
+# col 0: sample
+# col 1: e_f: strain at the fracture point, recorded axis (%)
+# col 2: sigma_f: stress at the fracture point (MPa)
+# col 3: U_T: toughness, trapezoidal rule over the whole record up to fracture (MJ/m^3)
+# col 4: U_T by Simpson's rule over the same points (MJ/m^3)
+# col 5: part of U_T from the rows left of O' (MJ/m^3)
+# col 6: load-train elastic energy at fracture, 0.5 * sigma_f^2 * (1/(100 m) - 1/E_REF), estimate (MJ/m^3)
+# col 7: that estimate as a share of U_T (%)
+1  12.53489  433.854993  68.2427206  68.2427371  0.0102200045  1.40528478  2.05924496
+2  25.5459951  352.381667  122.176743  122.083031  0.00665550291  0.949853562  0.777442201
+3  6.41327552  1935.50149  81.8851828  81.8848981  0.0768654662  23.1588244  28.2820696

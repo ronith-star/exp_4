@@ -1,0 +1,31 @@
+# Sample HDPE-4: HDPE, quenched, crosshead speed 50 mm/min
+# Tensile properties from the exp_4 data, MSE 2010 (summarize_polymer.py)
+# Specimen: A0 = 18.99 mm^2 (DAQ header); L0 = 15.06 mm (gauge length, mean of three caliper readings); exp_4_Data.xlsx row 26 (HDPE 4 Quench)
+# Columns: value (unrounded), reported value, then the quantity, unit and source after '#'.
+# Reported values and the values in the notes: 3 significant figures, without uncertainty,
+#   written in full: from 1000 up, the zeros after the first 3 figures only hold places.
+# Notes:
+#   0.2 % offset yield strength, for comparison: 22.9 MPa at 11.2 % strain from O'
+#   (processed_data/polymer/offset_yield.dat). The offset line runs parallel to the elastic line of E
+#   from 0.2 % to the right of O' (O' at -0.450 % recorded strain); the offset value is the
+#   last crossing of the curve down through it before the first maximum. With both window bounds
+#   moved by -0.1, 0, +0.1: 22.9-23.3 MPa, which is not an uncertainty.
+#   One specimen per condition, so no average or standard deviation (D638-14 7.1 asks for five).
+#   Stress = (load - load read after the break) / A0. With the first-row load as the zero every
+#   stress would be 1.45 MPa higher (process_polymer.LOAD_ZERO).
+#   Strain is crosshead travel / L0, measured from O'. E is the slope of that curve and U_T the area
+#   under it, so both count the extension of the whole length between the grips against L0.
+#   D638-14 takes the modulus from an extensometer, never from the jaw separation (Note 11).
+#   %EL uses the gauge marks measured after fracture (127.34, 112.39, 118.24 mm). D638-14 11.3 would report
+#   nominal strain at break for a necking specimen. Elastic unloading of the curve gives 1320 %
+#   (processed_data/polymer/elongation.dat), an upper bound: the curve counts extension outside the marks.
+#   The load drops from 10.6 to 7.07 MPa (probably grip slip) inside the elastic fit window.
+#   The displacement reached its 10 V limit in the last rows before fracture; U_T carries the strain
+#   forward at the crosshead speed (process_polymer.corrected_strain()).
+#   The saturation correction adds 1.39 MJ/m^3 to U_T.
+#
+208.760511      209       # E (MPa), elastic modulus: slope of the linear fit to 7 rows, 5.75-20.1 MPa, in the fit window 20%-80% of the first maximum, strain as a fraction; R^2 = 0.864
+26.4906266      26.5      # sigma_y (MPa), yield strength: stress at the yield point, the first point of zero slope (ASTM D638-14 A2.22, A2.23), at 19.2 % strain from O'
+26.4906266      26.5      # UTS (MPa), tensile strength at yield: maximum engineering stress (ASTM D638-14 A2.18; at yield when the maximum is the D638 yield point, at break when it lies after it), at 19.2 % strain from O'
+692.31961       692       # %EL (%), ductility: (gauge length after fracture - before) / L0 * 100, three caliper readings each, exp_4_Data.xlsx row 26
+228.606114      229       # U_T (MJ/m^3), toughness: area under the engineering stress-strain curve up to fracture

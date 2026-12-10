@@ -1,0 +1,39 @@
+# 0.2 % offset yield strength of the polymer tensile runs, MSE 2010 exp_4 (calc_offset_yield_polymer.py)
+# For comparison only: the reported yield strength is the ASTM D638 yield point, processed_data/polymer/yield_point.dat.
+# Input: processed_data/polymer/<run>.dat (process_polymer.py), engineering strain (%) and stress (MPa)
+# Runs: LDPE-1 LDPE, not quenched; LDPE-2 LDPE, quenched; HDPE-1 HDPE, not quenched; HDPE-2 HDPE, not quenched; HDPE-3 HDPE, not quenched; HDPE-4 HDPE, quenched
+# Method: as calc_offset_yield.py, with the fit window from low to high times the first maximum
+#   stress (highest stress below YIELD_SEARCH_STRAIN), (low, high) by polymer from FIT_WINDOWS.
+#   A window of fewer than FIT_MIN_ROWS rows takes in the rows below it at or above FIT_FLOOR, then
+#   the rows above it before the first maximum. The intersection is the last crossing of the
+#   curve down through the offset line before the first maximum.
+# Parameters: OFFSET_STRAIN = 0.2 %, FIT_WINDOWS = LDPE 0.1-0.5, HDPE 0.2-0.8, FIT_MIN_ROWS = 5, FIT_FLOOR = 0 MPa,
+#   YIELD_SEARCH_STRAIN = 200 %, STRESS_SIGFIGS = 3, SENSITIVITY_SHIFTS = -0.1, +0, +0.1
+# Strain is crosshead travel / L0. The smallest and largest sigma_y over the sensitivity windows
+# (both bounds of the run's window moved by each of SENSITIVITY_SHIFTS) show the effect of the
+# fit window; they are not an uncertainty.
+#
+# col 0: run
+# col 1: first maximum stress, the highest stress below YIELD_SEARCH_STRAIN (MPa)
+# col 2: strain at the first maximum, measured from O' (%)
+# col 3: fit window lower bound = low * first maximum (low from FIT_WINDOWS), or the stress of the first fitted row when the window was extended below it (MPa)
+# col 4: fit window upper bound = high * first maximum, or the stress of the last fitted row when the window was extended above it (MPa)
+# col 5: rows in the fit window
+# col 6: m: slope of the elastic line (MPa per % strain)
+# col 7: b: intercept of the elastic line (MPa)
+# col 8: R^2 of the elastic fit
+# col 9: apparent modulus = m / 10 (GPa)
+# col 10: e0 = -b / m: O' on the recorded strain axis (%)
+# col 11: eps_y: strain at the intersection, measured from O' (%)
+# col 12: sigma_y: 0.2 % offset yield strength, unrounded (MPa); nan when the curve does not meet the offset line before the first maximum
+# col 13: sigma_y, smallest over the sensitivity windows (MPa)
+# col 14: sigma_y, largest over the sensitivity windows (MPa)
+# col 15: number of sensitivity windows that give a sigma_y
+# col 16: sigma_y reported to STRESS_SIGFIGS significant figures (MPa)
+# col 17: first maximum stress reported to STRESS_SIGFIGS significant figures (MPa)
+LDPE-1  12.3818141  38.0995831  0.397472924  6.19090705  5  1.01116647  -2.20476443  0.977476774  0.101116647  2.18041687  6.35614836  6.2248908  6.2248908  6.70559728  3  6.22  12.4
+LDPE-2  9.73339562  103.052789  0.973339562  4.86669781  6  0.729880206  -0.467363502  0.998233359  0.0729880206  0.640329055  6.92592023  4.90911604  4.7652722  5.79153003  3  4.91  9.73
+HDPE-1  32.6836776  19.7049746  6.53673552  26.1469421  6  2.83165527  -2.37937936  0.944782464  0.283165527  0.840278613  8.62723398  23.8630215  21.1619292  27.7060997  3  23.9  32.7
+HDPE-2  27.6157848  21.2367593  5.52315696  22.0926278  63  2.25428377  -0.227907291  0.942270513  0.225428377  0.101099646  10.5585424  23.3510941  23.3510941  24.5317208  3  23.4  27.6
+HDPE-3  34.7858025  27.0291497  6.9571605  27.828642  2  1.67283085  -5.44926391  1  0.167283085  3.25751041  16.4492499  27.1822465  27.1822465  27.1822465  3  27.2  34.8
+HDPE-4  26.4906266  19.198287  5.29812532  21.1925013  7  2.08760511  0.939242267  0.864130492  0.208760511  -0.449913762  11.183116  22.928409  22.928409  23.3120417  3  22.9  26.5

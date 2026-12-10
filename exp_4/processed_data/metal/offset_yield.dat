@@ -1,0 +1,32 @@
+# 0.2 % offset yield strength of the metal tensile runs, MSE 2010 exp_4 (calc_offset_yield.py)
+# Input: processed_data/metal/sample_<run>.dat, engineering strain (%) and stress (MPa)
+# Runs: 1-2 cold-rolled AISI 1018 steel; 2-2 annealed (hot-worked) ASTM A-36 steel; 3-2 quenched AISI 1095 steel
+# Method: elastic line sigma = m*e + b, least squares over the rising-branch rows from
+#   FIT_LOW*peak to FIT_HIGH*peak; strain re-measured from O' (e0 = -b/m, ASTM E8/E8M-21
+#   X5.9) as eps = e - e0; offset line sigma = m*(eps - OFFSET_STRAIN);
+#   sigma_y = stress where the curve first meets the offset line, interpolated between rows.
+# Parameters: OFFSET_STRAIN = 0.2 %, FIT_LOW = 0.2, FIT_HIGH = 0.5, STRESS_SIGFIGS = 3
+#   SENSITIVITY_WINDOWS = 0.1-0.4, 0.2-0.5, 0.3-0.6 (fractions of the peak stress)
+# Strain is crosshead travel / L0, so m is an apparent modulus, not the steel's E.
+# The smallest and largest sigma_y over SENSITIVITY_WINDOWS show the effect of the
+# fit window; they are not an uncertainty.
+#
+# col 0: sample
+# col 1: run
+# col 2: peak stress (MPa)
+# col 3: fit window lower bound = FIT_LOW * peak (MPa)
+# col 4: fit window upper bound = FIT_HIGH * peak (MPa)
+# col 5: rows in the fit window
+# col 6: m: slope of the elastic line (MPa per % strain)
+# col 7: b: intercept of the elastic line (MPa)
+# col 8: R^2 of the elastic fit
+# col 9: apparent modulus = m / 10 (GPa)
+# col 10: e0 = -b / m: O', where the elastic line meets zero stress, on the recorded strain axis (%)
+# col 11: eps_y: strain at the intersection, measured from O' (%)
+# col 12: sigma_y: 0.2 % offset yield strength, unrounded (MPa)
+# col 13: sigma_y, smallest over SENSITIVITY_WINDOWS (MPa)
+# col 14: sigma_y, largest over SENSITIVITY_WINDOWS (MPa)
+# col 15: sigma_y reported to STRESS_SIGFIGS significant figures (MPa)
+1  2  622.285942  124.457188  311.142971  28  501.716914  -106.227118  0.999412754  50.1716914  0.211727202  1.27238976  538.03608  535.697602  543.905968  538
+2  2  532.801095  106.560219  266.400548  24  492.637674  -96.0955608  0.99673177  49.2637674  0.195063362  1.01997178  403.94899  403.420031  403.94899  404
+3  2  1935.82496  387.164992  967.91248  76  575.903708  -249.335375  0.999867905  57.5903708  0.432946292  3.20755907  1732.06442  1721.52858  1765.6914  1730

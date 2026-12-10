@@ -1,0 +1,33 @@
+# Yield strength and tensile strength of the polymer tensile runs by ASTM D638-14, MSE 2010 exp_4
+#   (calc_yield_point_polymer.py)
+# Input: processed_data/polymer/<run>.dat (process_polymer.py), nominal stress (MPa)
+# Runs: LDPE-1 LDPE, not quenched; LDPE-2 LDPE, quenched; HDPE-1 HDPE, not quenched; HDPE-2 HDPE, not quenched; HDPE-3 HDPE, not quenched; HDPE-4 HDPE, quenched
+# Yield point (A2.22): the first maximum, the highest stress below YIELD_SEARCH_STRAIN = 200 %
+#   (calc_offset_yield_polymer.first_maximum()), taken as zero slope when the stress after it, up to the last loaded row, falls by more than YIELD_DROP_MIN = 0.05.
+# Yield strength (A2.23) = stress at the yield point. Tensile strength (A2.18) = maximum stress,
+#   designated at yield when the maximum is the yield point, at break when it lies after it.
+# Stress at break: stress at the last loaded row, the row before the load drops at the break
+#   (process_polymer.last_loaded_index()); the .dat ends at the fracture point, where the load is back to zero.
+# Reported to 3 significant figures (D638-14 11.2). Strains are crosshead travel / L0
+#   from O' (calc_offset_yield_polymer.elastic_fit()), not the percent elongation of D638-14 11.3.1.
+# The summary files report the yield strength and the tensile strength from here; the 0.2 % offset
+#   yield strength (processed_data/polymer/offset_yield.dat) is for comparison.
+#
+# col 0: run
+# col 1: yield strength = stress at the yield point (MPa), unrounded
+# col 2: strain at the yield point, crosshead travel / L0 measured from O' (%)
+# col 3: lowest stress after the yield point up to YIELD_SEARCH_STRAIN or the last loaded row, as a fraction of the yield stress
+# col 4: tensile strength = maximum stress of the record (MPa), unrounded
+# col 5: strain at the maximum, from O' (%)
+# col 6: tensile strength designation: yield or break (D638-14 A2.18)
+# col 7: stress at break = stress at the last loaded row (MPa), unrounded
+# col 8: strain at the last loaded row as recorded, from O' (%)
+# col 9: yield strength reported to STRESS_SIGFIGS significant figures (MPa)
+# col 10: tensile strength reported to STRESS_SIGFIGS significant figures (MPa)
+# col 11: stress at break reported to STRESS_SIGFIGS significant figures (MPa)
+LDPE-1  12.3818141  38.0995831  0.79783221  12.3818141  38.0995831  yield  9.81949458  665.66265  12.4  12.4  9.82
+LDPE-2  9.73339562  103.052789  0.872363301  14.8478644  847.312319  break  14.3707688  851.856268  9.73  14.8  14.4
+HDPE-1  32.6836776  19.7049746  0.492693362  32.6836776  19.7049746  yield  3.63037719  279.645769  32.7  32.7  3.63
+HDPE-2  27.6157848  21.2367593  0.528958475  27.6157848  21.2367593  yield  5.14157403  1090.64158  27.6  27.6  5.14
+HDPE-3  34.7858025  27.0291497  0.440075654  34.7858025  27.0291497  yield  15.3083848  59.9846457  34.8  34.8  15.3
+HDPE-4  26.4906266  19.198287  0.518175874  26.4906266  19.198287  yield  22.005108  1327.0539  26.5  26.5  22.0

@@ -1,0 +1,29 @@
+# Sample LDPE-2: LDPE, quenched, crosshead speed 50 mm/min
+# Tensile properties from the exp_4 data, MSE 2010 (summarize_polymer.py)
+# Specimen: A0 = 18.73 mm^2 (DAQ header); L0 = 17.22 mm (gauge length, mean of three caliper readings); exp_4_Data.xlsx row 18 (LDPE 2 Quench)
+# Columns: value (unrounded), reported value, then the quantity, unit and source after '#'.
+# Reported values and the values in the notes: 3 significant figures, without uncertainty,
+#   written in full: from 1000 up, the zeros after the first 3 figures only hold places.
+# Notes:
+#   0.2 % offset yield strength, for comparison: 4.91 MPa at 6.93 % strain from O'
+#   (processed_data/polymer/offset_yield.dat). The offset line runs parallel to the elastic line of E
+#   from 0.2 % to the right of O' (O' at 0.640 % recorded strain); the offset value is the
+#   last crossing of the curve down through it before the first maximum. With both window bounds
+#   moved by -0.1, 0, +0.1: 4.77-5.79 MPa, which is not an uncertainty.
+#   One specimen per condition, so no average or standard deviation (D638-14 7.1 asks for five).
+#   Stress = (load - load read after the break) / A0. With the first-row load as the zero every
+#   stress would be 0.916 MPa higher (process_polymer.LOAD_ZERO).
+#   Strain is crosshead travel / L0, measured from O'. E is the slope of that curve and U_T the area
+#   under it, so both count the extension of the whole length between the grips against L0.
+#   D638-14 takes the modulus from an extensometer, never from the jaw separation (Note 11).
+#   %EL uses the gauge marks measured after fracture (97.87, 89.92, 93.72 mm). D638-14 11.3 would report
+#   nominal strain at break for a necking specimen. Elastic unloading of the curve gives 832 %
+#   (processed_data/polymer/elongation.dat), an upper bound: the curve counts extension outside the marks.
+#   The yield point is the top of a broad, jagged maximum; sigma_y is its highest recorded stress.
+#   The maximum stress lies in the strain hardening just before fracture: tensile strength at break.
+#
+72.9880206      73.0      # E (MPa), elastic modulus: slope of the linear fit to 6 rows, 1.16-4.80 MPa, in the fit window 10%-50% of the first maximum, strain as a fraction; R^2 = 0.998
+9.73339562      9.73      # sigma_y (MPa), yield strength: stress at the yield point, the first point of zero slope (ASTM D638-14 A2.22, A2.23), at 103 % strain from O'
+14.8478644      14.8      # UTS (MPa), tensile strength at break: maximum engineering stress (ASTM D638-14 A2.18; at yield when the maximum is the D638 yield point, at break when it lies after it), at 847 % strain from O'
+445.033882      445       # %EL (%), ductility: (gauge length after fracture - before) / L0 * 100, three caliper readings each, exp_4_Data.xlsx row 18
+91.4237129      91.4      # U_T (MJ/m^3), toughness: area under the engineering stress-strain curve up to fracture

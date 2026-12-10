@@ -1,0 +1,3 @@
+sample 1: cold-rolled AISI 1018 steel
+sample 2: annealed (hot-worked) ASTM A-36 steel
+sample 3: quenched AISI 1095 steel

@@ -1,0 +1,20 @@
+# Sample 3: quenched AISI 1095 steel
+# Tensile properties from the exp_4 data, MSE 2010 (summarize_metal.py)
+# Specimen: A0 = 28.21 mm^2 (DAQ header); L0 = 50.16 mm (gauge length, mean of three caliper readings)
+# Runs: 3-1 elastic loading to about 8 kN; 3-2 loading to fracture
+# Columns: value (unrounded), reported value, then the quantity, unit and source after '#'.
+# Reported values: 3 significant figures, without uncertainty,
+#   written in full: from 1000 up, the zeros after the first 3 figures only hold places.
+# Notes:
+#   Strain is crosshead travel / L0, so E includes the compliance of the load train outside the
+#   gauge length, and U_T the elastic energy stored in it (estimate in
+#   processed_data/metal/toughness.dat).
+#   No final gauge length was recorded; %EL counts the whole change in total length against L0.
+#   %EL uses the mean of three after-fracture total-length readings, cells R4, R5 and R6 of
+#   exp_4_Data.xlsx (R5 and R6 carry no label of their own).
+#
+43.4851751      43.5      # E (GPa), elastic modulus of run 3-1 (elastic loading only): slope of the linear fit to 120 rows over 25%-85% of its peak stress, 71.5-243 MPa, strain as a fraction; R^2 = 0.999
+1732.06442      1730      # sigma_y (MPa), 0.2 % offset yield strength of run 3-2, offset laid off from O' (ASTM E8/E8M-21 7.7.1, X5.9)
+1935.82496      1940      # UTS (MPa), ultimate tensile strength: maximum engineering stress of run 3-2
+2.87726759      2.88      # %EL (%), ductility: (total length after fracture - total length before) / L0 * 100, caliper readings
+81.8851828      81.9      # U_T (MJ/m^3), toughness: area under the engineering stress-strain curve of run 3-2 up to fracture

@@ -1,0 +1,43 @@
+# Run HDPE-3 (hdpe-not-quenched-3), polymer tensile test, MSE 2010 exp_4
+# Material: HDPE, not quenched
+# Source: HDPE_3_500mmps.txt, clock 16:16:43.854 - 16:17:02.854, 96 source rows
+# Scale factors: load 0.125 kN/V, displacement 5 mm/V
+# Specimen: A0 = 19.44 mm^2, L0 = 15.12 mm (gage length)
+# Crosshead speed: nominal 500 mm/min (file name); measured 498.76 mm/min (least squares of D on t, Itteration 18-24)
+# Zero: displacement D0 = first row = 0.345021 mm; load Fz = 0.006410 kN = median of the 71 rows after the break, Itteration 26-96 (sd 0.000836 kN)
+#   First-row load F0 = -0.017361 kN, (F0 - Fz) / A0 = -1.223 MPa
+# Fracture point: Itteration 24, where the load is back to zero (at or below 0.01 * max load); 72 later rows dropped
+#   Last loaded row: Itteration 23, the row before the load drops at the break; its stress is the stress at break
+#   (load zeroed after the break; broken state = final rows below 0.1 * max load; the last loaded row is the row before it,
+#   moved back over one-row drops > 0.3 of the load they start from)
+# Displacement saturation: none
+#
+# col 0: Time (s)   - clock time minus that of the first row
+# col 1: Load (kN)   - as recorded
+# col 2: Displacement (mm)   - as recorded
+# col 3: Engineering Strain (%)   - (Displacement - D0) / L0 * 100
+# col 4: Engineering Stress (MPa)   - (Load - Fz) / A0 * 1000
+             0      -0.017361       0.345021              0    -1.22278807
+           0.2      -0.017429       0.345432  0.00271825397    -1.22628601
+           0.4      -0.017497       0.345495  0.00313492063    -1.22978395
+           0.6      -0.017337       0.345258  0.00156746032     -1.2215535
+           0.8       -0.01756       0.346033  0.00669312169    -1.23302469
+             1      -0.017499       0.346302  0.00847222222    -1.22988683
+           1.2      -0.017231       0.345511  0.00324074074    -1.21610082
+           1.4      -0.017445       0.345384  0.00240079365    -1.22710905
+           1.6      -0.017441       0.345891  0.00575396825    -1.22690329
+           1.8      -0.017568       0.345305  0.00187830688    -1.23343621
+             2      -0.017173       0.345448  0.00282407407    -1.21311728
+           2.2      -0.017512         0.3451 0.000522486772    -1.23055556
+           2.4      -0.017455       0.345337  0.00208994709    -1.22762346
+           2.6      -0.017585       0.345669  0.00428571429     -1.2343107
+           2.8      -0.017788        0.34635  0.00878968254    -1.24475309
+             3      -0.017178       0.345527  0.00334656085    -1.21337449
+           3.2      -0.017197       0.345558   0.0035515873    -1.21435185
+           3.4       0.169833       1.597387     8.28284392     8.40653292
+           3.6       0.529934       3.271666     19.3561177     26.9302469
+           3.8       0.682646       4.924364     30.2866601     34.7858025
+             4       0.464246       6.585352     41.2720304     23.5512346
+           4.2       0.372294        8.25403     52.3082606     18.8211934
+           4.4       0.304005       9.907235     63.2421561     15.3083848
+           4.6       0.005755      11.580611     74.3094577  -0.0336934156

@@ -1,0 +1,27 @@
+# Elastic modulus E of the metal specimens, MSE 2010 exp_4 (calc_modulus.py)
+# Runs <n>-1 (elastic loading to about 8 kN). Least-squares line sigma = m*e + b through the
+#   rising-branch points from FIT_LOW to FIT_HIGH of the peak stress (FIT_LOW = 0.25, FIT_HIGH = 0.85).
+# Strain is crosshead travel / L0, so E includes the load-train compliance and is not the
+#   steel's Young's modulus. The local slope rises with load across the window; the residuals
+#   follow that curvature (see the lag-1 autocorrelation), so the OLS SE understates the
+#   uncertainty of E.
+# Reported: E and R^2 to 3 significant figures, without uncertainty; the
+#   SE column describes the fit only.
+#
+# col 0: sample
+# col 1: peak stress of the run (MPa)
+# col 2: rows in the fit window
+# col 3: lowest stress in the window (MPa)
+# col 4: highest stress in the window (MPa)
+# col 5: m: slope (MPa per % strain)
+# col 6: b: intercept (MPa)
+# col 7: R^2
+# col 8: E = m / 10 (GPa)
+# col 9: SE of E, OLS (GPa); assumes independent residuals
+# col 10: lag-1 autocorrelation of the residuals
+# col 11: O' = -b / m, recorded strain axis (%)
+# col 12: E reported, REPORT_SIGFIGS significant figures (GPa)
+# col 13: R^2 reported, REPORT_SIGFIGS significant figures
+1  285.588137  113  72.6407224  241.843555  464.460056  -77.9547398  0.998710711  46.4460056  0.158395251  0.986257819  0.167839492  46.4  0.999
+2  285.399541  113  72.4216178  241.939279  447.242008  -63.5328011  0.998825292  44.7242008  0.145579857  0.982015107  0.142054637  44.7  0.999
+3  285.849699  120  72.1955689  242.4391  434.851751  -100.836755  0.998617869  43.4851751  0.148927599  0.987441429  0.23188766  43.5  0.999

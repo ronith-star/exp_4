@@ -1,0 +1,18 @@
+# Sample 1: cold-rolled AISI 1018 steel
+# Tensile properties from the exp_4 data, MSE 2010 (summarize_metal.py)
+# Specimen: A0 = 28.24 mm^2 (DAQ header); L0 = 50.90 mm (gauge length, mean of three caliper readings)
+# Runs: 1-1 elastic loading to about 8 kN; 1-2 loading to fracture
+# Columns: value (unrounded), reported value, then the quantity, unit and source after '#'.
+# Reported values: 3 significant figures, without uncertainty,
+#   written in full: from 1000 up, the zeros after the first 3 figures only hold places.
+# Notes:
+#   Strain is crosshead travel / L0, so E includes the compliance of the load train outside the
+#   gauge length, and U_T the elastic energy stored in it (estimate in
+#   processed_data/metal/toughness.dat).
+#   No final gauge length was recorded; %EL counts the whole change in total length against L0.
+#
+46.4460056      46.4      # E (GPa), elastic modulus of run 1-1 (elastic loading only): slope of the linear fit to 113 rows over 25%-85% of its peak stress, 71.4-243 MPa, strain as a fraction; R^2 = 0.999
+538.03608       538       # sigma_y (MPa), 0.2 % offset yield strength of run 1-2, offset laid off from O' (ASTM E8/E8M-21 7.7.1, X5.9)
+622.285942      622       # UTS (MPa), ultimate tensile strength: maximum engineering stress of run 1-2
+11.702685       11.7      # %EL (%), ductility: (total length after fracture - total length before) / L0 * 100, caliper readings
+68.2427206      68.2      # U_T (MJ/m^3), toughness: area under the engineering stress-strain curve of run 1-2 up to fracture
